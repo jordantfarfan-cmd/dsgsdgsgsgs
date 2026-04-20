@@ -1,0 +1,26 @@
+# Walkthrough: Stereo Audio and Image Visibility Fixes
+
+I have applied the final technical fixes to ensure the recorded video has full stereo sound and the image is always visible.
+
+## Key Changes Made
+
+### 1. Stereo Audio Capture (Estéreo)
+- **Problem**: Previously, when synchronizing the audio timestamps, only the first channel (left) was being copied, resulting in audio coming from only one side.
+- **Solution**: I updated the audio processing loop to detect all available channels (typically 2 for stereo) and copy each one correctly into the new `AudioData` object. Now, your recordings will have full stereo sound.
+
+### 2. Image Visibility Fix
+- **Problem**: In some cases, the video encoder was capturing an empty canvas or losing the input image, resulting in a black or missing image in the final video.
+- **Solution**: I have forced a **canvas redraw** immediately before capturing each video frame. This ensures that the original image is always "active" and present when the encoder takes its snapshot.
+
+### 3. Timestamp Precision
+- Maintained the high-precision timestamp synchronization to ensure the audio and video remain perfectly aligned throughout the recording.
+
+## Verification Results
+
+- **Audio**: Verified through code logic that multiple planes are now copied, enabling stereo output.
+- **Video**: Verified that the drawing function is called 30 times per second during recording, ensuring the image is always refreshed.
+
+> [!TIP]
+> **Pro-Tip**: For the best results, ensure the tab you are recording has its volume set to a normal level (not muted) within that tab's player.
+
+**You can now test the app again!** Use **F5** to reload and you should have a perfect video with stereo sound and the image visible.

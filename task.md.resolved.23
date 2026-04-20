@@ -1,0 +1,9 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for recording restoration
+- [ ] Implement `avc1.42001E` (Baseline Profile) for maximum compatibility (`main.js`)
+- [ ] Add `alert()` to encoder `error` callbacks for better diagnostics (`main.js`)
+- [ ] Restore standard finalization order: `finalize()` after `close()` (`main.js`)
+- [ ] Remove the "No data captured" blockage in `stopRecording` (`main.js`)
+- [ ] Verify recordings produce valid MP4 files
+- [ ] Update walkthrough

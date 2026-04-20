@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for bitrate display and crash fix
+- [ ] Update UI to show "Audio: 320 kbps" instead of chunk counter (`main.js`)
+- [ ] Add null check for `buffer` in `stopRecording` to prevent `byteLength` error (`main.js`)
+- [ ] Refine `AudioEncoder` dynamic configuration for better reliability (`main.js`)
+- [ ] Verify audio capture and finalization without crashes
+- [ ] Create final walkthrough

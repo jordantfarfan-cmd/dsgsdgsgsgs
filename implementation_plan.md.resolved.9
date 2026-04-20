@@ -1,0 +1,28 @@
+# Plan: Fix Recording Finalization Hang
+
+I will implement a robust termination sequence for the recording slots to ensure that the "Processing" state always completes, even if the browser's hardware encoder encounters a minor delay.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [RecorderSlot.stopRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Explicit Reader Cancellation**: Call `this.reader.cancel()` to immediately break the audio loop, preventing it from waiting for data that will never come from a stopped track.
+- **Flushing with Timeout**: Wrap `encoder.flush()` in a `Promise.race` with a 2-second timeout. This prevents the entire UI from hanging if the encoder fails to respond.
+- **Robust Sequence**:
+    1. Set `isRecording = false`.
+    2. Stop the timer worker and interval.
+    3. Cancel audio reader.
+    4. Stop audio track.
+    5. Flush encoders (with timeout).
+    6. Finalize muxer.
+- **Error Recovery**: Add a `try...finally` block to ensure the UI state is updated to "FINALIZADO" (or "ERROR") even if an exception occurs during cleanup.
+
+## Verification Plan
+
+### Manual Verification
+- Start a recording on two channels.
+- Stop the recording on Channel 1. Verify it transitions to "FINALIZADO" within 1-2 seconds.
+- Repeat for Channel 2.
+- Test with 1 FPS and high FPS to ensure consistency.
+- Export and verify the resulting MP4 files are still playable.

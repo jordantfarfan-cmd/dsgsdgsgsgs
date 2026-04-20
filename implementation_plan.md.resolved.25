@@ -1,0 +1,32 @@
+# Plan: Encoding Engine Stability Fix (0 Packets Resolution)
+
+I will implement a set of critical improvements to the recording engine to ensure it produces valid video and audio chunks even on restricted systems or with very low frame rates.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Compatibility Update**: I am switching the video "language" (codec) to a more basic version (Baseline Profile). This is much more compatible with Windows and avoids the "0 packets" error where the browser waits too long to write the video.
+> 
+> **Forced Data**: For 1 FPS recordings, I will now tell the computer to treat EVERY frame as a "keyframe". This ensures that even a 5-second video has all the necessary data to be saved correctly.
+
+## Proposed Changes
+
+### Core Engine (`main.js`)
+- **[MODIFY] [RecorderSlot.startRecording]**:
+    - Prioritize **H.264 Baseline Profile** (`avc1.42001f`) for maximum compatibility.
+    - Set `keyFrame: true` for **every single frame** when the frame rate is low (1-5 FPS).
+    - Ensure `audioConfigured` is handled more robustly.
+- **[MODIFY] [RecorderSlot.audioLoop]**:
+    - Improve the timestamp calculation to be more resilient to browser lag.
+    - Add a "kickstart" mechanism: if no audio is heard for 1 second, a tiny silent packet is sent to wake up the encoders.
+
+### UI Feedback
+- **[MODIFY]**: Enhance the final diagnostics to provide clearer clues if this ever happens again (checking if encoders were ever configured).
+
+## Verification Plan
+
+### Manual Verification
+1.  Refresh the page.
+2.  Start a 10-second recording.
+3.  Stop the recording and verify the "Download" button appears immediately.
+4.  Open the downloaded file and confirm it plays correctly.

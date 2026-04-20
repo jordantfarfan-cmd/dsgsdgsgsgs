@@ -1,0 +1,10 @@
+# Task: Verify UI of Tab Audio & Image to MP4 Recorder
+
+## Checklist
+- [ ] Navigate to http://localhost:5173/
+- [ ] Verify image upload zone is visible
+- [ ] Verify resolution selector is visible
+- [ ] Verify bitrate settings are visible
+- [ ] Verify buttons (Start Recording, Download, etc.) are visible
+- [ ] Verify dark glassmorphism theme styling
+- [ ] Take screenshot for documentation

@@ -1,0 +1,9 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for ultimate rescue fix
+- [ ] Restore missing `await reader.read()` in `audioLoop` (`main.js`)
+- [ ] Optimize Muxer for `fastStart: 'in-memory'` (`main.js`)
+- [ ] Add diagnostic logs in Video/Audio output callbacks (`main.js`)
+- [ ] Ensure `finalize()` is called before encoder `close()` (`main.js`)
+- [ ] Verify recordings produce valid MP4 files with and image and audio
+- [ ] Update walkthrough

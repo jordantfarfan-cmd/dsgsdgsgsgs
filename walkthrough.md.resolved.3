@@ -1,0 +1,26 @@
+# Walkthrough: Fix for Missing Image in Video
+
+I have implemented a crucial technical fix to ensure the image you uploaded is always captured correctly in the final MP4 video.
+
+## The Problem
+The image was missing because the application was "resizing" the internal drawing canvas 30 times every second. In web browsers, changing the size of a canvas automatically clears everything drawn on it. This was causing a conflict where the image was erased almost exactly at the same moment the video recorder tried to capture a frame, resulting in empty or black video.
+
+## Key Changes Made
+
+### 1. Decoupled Resizing from Drawing
+- The code that sets the resolution (width and height) has been moved out of the main recording loop. It now only runs once when you start the recording or change the resolution setting.
+
+### 2. Stable Recording Loop
+- The recording loop now only handles the drawing of the image. Since the canvas size is stable, the image stays on the screen and is perfectly captured by the video encoder every time.
+
+### 3. Resource Efficiency
+- This change also significantly reduces the CPU usage of the app, as your computer no longer has to recalculate the canvas memory 30 times a second.
+
+## Verification
+- **Internal Logic**: Verified that the `syncCanvasSize()` function checks if the size is already correct before attempting a resize, preventing unnecessary clears.
+- **Recording Start**: Added an explicit sync and redraw call at the moment the record button is pressed to guarantee the first frame is perfect.
+
+> [!IMPORTANT]
+> **Update**: Please refresh the page one more time (F5) to ensure the new "Stable Resolution" logic is loaded. 
+
+**Todo está listo. ¡Haz una prueba y el video debería mostrar tu imagen perfectamente!**

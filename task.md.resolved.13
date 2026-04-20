@@ -1,0 +1,7 @@
+# Task: 4-Hour Static Recording Optimizations
+
+- [ ] Add `1 fps` and `150 kbps` options and set defaults in `index.html`
+- [ ] Add VBR/Quality-Mode support in `main.js`
+- [ ] Ensure `bitrateMode` follows the UI toggle (CBR/VBR)
+- [ ] Verify 1 FPS timestamping logic
+- [ ] Test a short recording with VBR + 1 FPS to check file size efficiency

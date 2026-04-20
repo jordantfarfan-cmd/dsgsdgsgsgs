@@ -1,0 +1,36 @@
+# Plan: Optimized Long-Duration Static Recording (4h+)
+
+To support 4-hour recordings with minimal file size and rock-solid stability, I will implement the requested defaults and optimize the encoding strategy for static content.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Memory Warning**: A 4-hour recording will generate approx. 800MB-1GB of data. While modern computers can handle this in memory, I recommend ensuring you have at least 4GB of free RAM before starting such a long session.
+>
+> **Encoding Mode**: Since WebCodecs doesnt have a direct "CRF" (Constant Rate Factor) like FFmpeg, I will use **Variable Bitrate (VBR)** combined with **Quality-Priority Mode**, which achieves the same result for static images.
+
+## Proposed Changes
+
+### UI Defaults (`index.html`)
+- **New Options**:
+    - FPS: Add **1 fps** (recommended for static images) and set as default.
+    - Bitrate: Add **150 kbps** and set as default.
+- **Default Selection**:
+    - Aspect Ratio: **1:1**.
+    - Resolution: **720p**.
+    - Audio: **320 kbps**.
+    - Bitrate Mode: **VBR** (Selected by default to simulate CRF).
+
+### Core Logic (`main.js`)
+- **Encoder Optimization**:
+    - Set `bitrateMode: 'variable'` when VBR is selected.
+    - Set `latencyMode: 'quality'` to allow the encoder to spend more time optimizing the static image for the 150kbps budget.
+- **Timestamp Accuracy**: Verify that 1 FPS timestamps are perfectly handled in the loop.
+
+## Verification Plan
+
+### Manual Verification
+- Check that the app loads with 1:1, 720p, 1 FPS, and 150 kbps selected.
+- Start a 1-minute recording and verify the "Frames" count increases every second.
+- Verify the file size is extremely small (should be around 3-4 MB for 1 minute at these settings).
+- Verify the audio quality remains high at 320 kbps.

@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for UI overlap fix
+- [ ] Hide placeholder when image is present or recording starts (`style.css`)
+- [ ] Add `text-shadow` to timer for readability (`style.css`)
+- [ ] Add `has-image` class to slot card when image is uploaded (`main.js`)
+- [ ] Verify UI cleanliness in both idle and recording states
+- [ ] Create final walkthrough

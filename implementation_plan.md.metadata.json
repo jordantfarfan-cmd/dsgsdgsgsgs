@@ -1,0 +1,7 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Completely rebuilding the Encoder Core to guarantee a final MP4 file, even if the selected tab is completely silent. This eliminates the '0 packets' error and prevents the packaging process from crashing.",
+  "updatedAt": "2026-04-20T00:43:48.037670300Z",
+  "version": "26",
+  "requestFeedback": true
+}

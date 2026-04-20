@@ -1,0 +1,26 @@
+# Plan to Fix Missing Image (Black Video)
+
+The issue is likely caused by the canvas being resized 30 times per second inside the recording loop, which clears the canvas and causes a massive CPU overhead that interferes with the video encoder.
+
+## User Review Required
+
+> [!IMPORTANT]
+> I will decouple the resolution setting from the drawing process. The canvas will now ONLY be resized once per session or when you change the resolution setting, instead of 30 times every second.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [main.js](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Refactor `renderCanvas`**: Remove the lines that set `el.canvas.width` and `el.canvas.height`.
+- **New `syncCanvasSize`**: Create a function specifically for setting the canvas dimensions based on the selected resolution.
+- **Start Recording Update**: Call `syncCanvasSize()` and `renderCanvas()` once at the beginning of the recording.
+- **Recording Loop Update**: Keep only the drawing portion in the loop (which is now just `renderCanvas()` without the resizing).
+
+## Verification Plan
+
+### Manual Verification
+- Upload an image.
+- Start a recording.
+- Verify the "Frames" counter is increasing and the CPU usage (if visible) is lower than before.
+- Save and play the video to ensure the image is visible from the very first frame.

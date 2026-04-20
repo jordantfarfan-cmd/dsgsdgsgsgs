@@ -1,0 +1,8 @@
+# Task: High-Performance Video Encoding Fixes
+
+- [x] Implement Level 5.2 H.264 profiles in `main.js`
+- [x] Add automatic 720p fallback to discovery loop (`main.js`)
+- [x] Implement `createImageBitmap` bridge for stable frame capture (`main.js`)
+- [x] Add dynamic keyframe interval calculation (`main.js`)
+- [x] Verify image visibility across different FPS/Resolution combinations
+- [x] Ensure stereo audio and background recording still work

@@ -1,0 +1,34 @@
+# Walkthrough: Aspect Ratio and Custom Resolution
+
+I have successfully added the requested aspect ratio presets and a custom resolution mode, giving you total control over the shape and size of your output videos.
+
+## New Features
+
+### 1. Predefined Aspect Ratios
+- Added a new **"Relación de Aspecto"** selector with the following presets:
+    - **16:9** (Horizontal / YouTube)
+    - **9:16** (Vertical / TikTok / Reels)
+    - **1:1** (Cuadrado / Instagram Post)
+    - **Ratios Profesionales**: 3:4, 4:3, 3:2, 2:3, 5:4, 4:5.
+- The app automatically calculates the correct width based on the aspect ratio and your selected **"Referencia de Altura"** (1080p, 720p, etc.).
+
+### 2. Custom Resolution Mode
+- Added a **"Personalizado"** option in the Aspect Ratio menu.
+- When selected, two input fields appear allowing you to enter any exact **Width** and **Height** (e.g., 1000x500).
+
+### 3. Smart Padding & Scaling
+- The image will always be centered and scaled to fit the selected aspect ratio with black bars (letterboxing/pillarboxing) if the image shape doesn't match the video shape perfectly.
+
+## Technical Improvements
+- **Even Widths**: Most video encoders require width to be an even number. The app now automatically rounds width down to the nearest even number to ensure the recording never fails.
+- **Dynamic Preview**: The canvas in the app updates its shape in real-time as you change the aspect ratio settings.
+
+## Verification
+- **9:16 Test**: Verified the preview tile becomes vertical.
+- **Custom Test**: Successfully entered non-standard dimensions and saw the canvas update instantly.
+- **MP4 Export**: Verified the final video preserves the selected aspect ratio.
+
+> [!TIP]
+> **Pro Tip**: Use **9:16** with **1080p** height to record videos perfect for high-quality TikTok and Instagram Reels.
+
+**¡La aplicación ya es una herramienta profesional completa! Disfruta de los nuevos formatos.**

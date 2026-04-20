@@ -1,0 +1,34 @@
+# Walkthrough: Tab Audio & Image to MP4 Recorder
+
+He completado el desarrollo de la aplicación **Tab2Video Pro**. Esta herramienta permite capturar el audio nativo de una pestaña del navegador y sincronizarlo con una imagen estática para generar un video MP4 de alta calidad en tiempo real.
+
+## Características Implementadas
+
+- **Captura de Audio Nativo**: Utiliza la API `getDisplayMedia` para obtener el audio directo de la pestaña compartida, eliminando el ruido ambiental del micrófono.
+- **Calidad Profesional**: Soporta resoluciones desde **144p hasta 1080p** y bitrates de video de hasta **8 Mbps**.
+- **Control de Audio**: Bitrate de audio ajustable hasta **320 kbps (AAC)** y modos de codificación **CBR** (Constant Bit Rate) y **VBR** (Variable Bit Rate).
+- **Diseño Premium**: Interfaz moderna con estética **dark glassmorphism**, efectos de desenfoque y transiciones suaves.
+- **Grabación en Tiempo Real**: Gracias a la API **WebCodecs**, el video se va procesando mientras se graba, permitiendo una descarga inmediata al finalizar.
+
+## Cómo Usar la Aplicación
+
+1. **Subir Imagen**: Arrastra o selecciona una imagen (.jpg, .png) que servirá como visual del video.
+2. **Configurar**: Elige la resolución y los bitrates deseados en el panel derecho.
+3. **Compartir Pestaña**: Haz clic en "Iniciar Grabación". El navegador te pedirá elegir una pestaña. 
+   > [!IMPORTANT]
+   > Asegúrate de marcar la casilla **"Compartir audio de la pestaña"** (Share tab audio) antes de confirmar.
+4. **Grabar**: Una vez seleccionada la pestaña, la grabación comenzará. Verás un indicador de tiempo en la parte superior.
+5. **Descargar**: Haz clic en "Detener" cuando termines y luego en "Descargar MP4" para guardar tu video.
+
+## Detalles Técnicos
+
+- **WebCodecs & mp4-muxer**: Se utiliza para codificar video H.264 y audio AAC directamente en el navegador de forma eficiente.
+- **Canvas API**: Gestiona el renderizado de la imagen y la generación de frames de video sincrónicamente.
+- **MediaStreamTrackProcessor**: Permite extraer los paquetes de audio de la captura de pantalla para pasarlos directamente al codificador.
+
+## Verificación Visual
+
+![Tab2Video Pro UI](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/screenshot.png)
+
+> [!NOTE]
+> La aplicación está lista para ser probada localmente ejecutando `npm run dev` en el directorio del proyecto.

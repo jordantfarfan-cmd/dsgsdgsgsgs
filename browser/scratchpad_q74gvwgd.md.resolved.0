@@ -1,0 +1,12 @@
+# Task: Debug Video Recording Application
+
+## Progress
+- [ ] Navigate to http://localhost:5173/
+- [ ] Check console for initialization errors
+- [ ] Inspect UI and find upload/record buttons
+- [ ] Try to upload an image (if possible)
+- [ ] Trigger recording and check console for errors
+- [ ] Analyze why the video is only 100 bytes
+
+## Findings
+- 

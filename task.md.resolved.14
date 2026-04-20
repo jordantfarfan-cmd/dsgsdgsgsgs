@@ -1,0 +1,9 @@
+# Task: Multi-Radio Hub Project
+
+- [ ] Overhaul `index.html` structure (Sidebar + Grid layout)
+- [ ] Implement CSS for the new Sidebar and Channel Cards
+- [ ] Create `RecorderSlot` class in `main.js` to manage independent recording instances
+- [ ] Implement "Add Slot" functionality
+- [ ] Ensure Global Settings (Sidebar) are correctly applied to new recordings
+- [ ] Verify simultaneous recording across multiple slots
+- [ ] Add final polish and error handling for multi-channel usage

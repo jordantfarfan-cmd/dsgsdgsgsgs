@@ -1,0 +1,30 @@
+# Plan: Restore Video/Audio Data Flow (Fixing 100-Byte Bug)
+
+The previous update introduced a technical error in timestamp calculation (Non-integer microseconds) and a logic error in preventing data from being written during the final "flushing" phase. This caused the encoders to fail and produce empty files.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Math Fix**: WebCodecs requires timestamps to be whole numbers. I will add `Math.floor()` to all time calculations to ensure the browser accepts the video and audio frames.
+> 
+> **Data Flow Fix**: I will remove the restriction that was preventing data from being saved after you click "Detener". This will allow the last few seconds of video and audio to be saved correctly into the final file.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [RecorderSlot.startRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Integer Timestamps**: Use `Math.floor((performance.now() - startTime) * 1000)` for both video and audio.
+- **Unrestricted Output**: Remove the `if (isRecording)` check from the encoder output callbacks. These callbacks MUST process the data sent during the `flush()` phase, which happens *after* `isRecording` is set to false.
+- **State Reset**: Explicitly reset `recordedBlob` and counters when starting a new recording session.
+
+#### [MODIFY] [RecorderSlot.stopRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- Ensure the `finalize()` process has enough time to write the file tail.
+
+## Verification Plan
+
+### Manual Verification
+- Start a 5-second recording.
+- Verify the "Frames" and "Aud" counters increase.
+- Verify that **NO errors** appear in the Console (F12).
+- Download the file and ensure it has a reasonable size (e.g., > 100 KB) and plays both image and audio.

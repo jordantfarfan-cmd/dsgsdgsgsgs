@@ -1,0 +1,33 @@
+# Plan: Minimalist UI Refinement (Top-Right Upload)
+
+I will move the image upload functionality to a small, professional "+" button in the top right corner of each slot, removing the central text and icon to keep the interface clean and focused.
+
+## User Review Required
+
+> [!NOTE]
+> **Minimalist Placeholder**: The central "Imagen Portada" text and icon will be removed. You will now see a clean dark area with just the timer.
+> 
+> **New Upload Button**: A new, small circular button with a "+" icon will appear in the top-right corner (next to the close button). This is where you will now click to upload your images.
+
+## Proposed Changes
+
+### UI Structure (`index.html`)
+- **[MODIFY]**: Remove the large `.placeholder` div from the slot template.
+- **[MODIFY]**: Add a new `<button class="add-img-btn">+</button>` in the slot header area.
+
+### Styles (`style.css`)
+- **[MODIFY]**: Style the `.add-img-btn` as a small, glass-effect circle with a plus sign.
+- **[MODIFY]**: Position it carefully in the top-right corner so it doesn't overlap with the "X" button.
+- **[MODIFY]**: Remove the old large placeholder styles.
+
+### Core Logic (`main.js`)
+- **[MODIFY] [RecorderSlot.initDOM]**: Connect the new `.add-img-btn` to the hidden file input.
+- **[MODIFY] [RecorderSlot.handleImageUpload]**: Keep the logic identical, but ensure the UI updates correctly (hiding the background instead of the placeholder text).
+
+## Verification Plan
+
+### Manual Verification
+1.  Refresh the page.
+2.  Verify the center of the slot is clean (black/empty).
+3.  Click the new "+" button in the top right.
+4.  Upload an image and verify it fills the slot correctly.

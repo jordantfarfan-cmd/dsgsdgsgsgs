@@ -1,0 +1,9 @@
+# Task: Audio Codec Compatibility Fix
+
+- [x] Create implementation plan for audio fallback
+- [ ] Implement audio discovery loop in `RecorderSlot.startRecording` (`main.js`)
+- [ ] Support fallback to Opus codec (`main.js`)
+- [ ] Dynamically update Muxer configuration based on selected audio codec (`main.js`)
+- [ ] Verify that recordings start without "Unsupported codec" errors
+- [ ] Verify audio presence in exported MP4 files
+- [ ] Update walkthrough

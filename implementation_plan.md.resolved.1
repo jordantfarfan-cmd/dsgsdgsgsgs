@@ -1,0 +1,32 @@
+# Plan to Fix 100-byte Recording Issue
+
+The goal is to ensure that the MP4 recording captures actual video and audio data, resolving the issue where only a 100-byte header file is generated.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The application will now use **VP8** as the primary video codec for maximum reliability across different hardware.
+> I will add a "Frames Captured" counter to the UI to provide real-time feedback that the recording is working.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [main.js](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Audio Timestamp Synchronization**: Recreate `AudioData` objects with relative timestamps (starting from 0) to match the video timeline.
+- **Improved Video Loop**: Strengthen the Web Worker timer logic and add a frame counter.
+- **Config Discovery**: Expand the fallback list to include 720p VP8 and ensure software encoding is tried effectively.
+- **Resource Cleanup**: Ensure the Web Worker and encoders are terminated correctly in all scenarios.
+
+### UI Enhancement (`index.html` & `style.css`)
+
+#### [MODIFY] [index.html](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/index.html)
+- Add a counter element to show number of frames and audio chunks captured.
+
+## Verification Plan
+
+### Manual Verification
+- Start a recording and verify the "Frames Captured" counter is increasing in real-time.
+- Switch to another tab, then return and verify the counter continued to increase (verifying the Web Worker timer).
+- Stop the recording and verify the file size is significant (e.g., > 500KB for a few seconds).
+- Play the downloaded MP4 in a standard player.

@@ -1,0 +1,32 @@
+# Plan to Fix Missing Image in MP4
+
+I will restore the robust video encoding fallbacks and improve the frame capture reliability to ensure the image appears in every video, regardless of the selected resolution or FPS.
+
+## User Review Required
+
+> [!IMPORTANT]
+> I will update the H.264 profiles to **Level 5.2**, which supports high resolutions (1080p) and high FPS (up to 120fps) more reliably than the previous settings.
+> I will also add back the automatic **720p fallback** ifyour computer cannot handle the 1080p encoding.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [main.js](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **High-Performance Codec Profiles**: Update H.264 strings to support Level 5.2 (`avc1.42e034` and `avc1.4d0034`).
+- **Comprehensive Fallback List**:
+    1. H.264 Baseline (L5.2) at full resolution.
+    2. H.264 Main (L5.2) at full resolution.
+    3. VP9 at full resolution.
+    4. **Automatic 720p Fallback**: If full resolution fails discovery, automatically try 720p.
+- **Frame Capture Reliability**: Use `createImageBitmap` as a bridge between the canvas and the `VideoFrame` to avoid race conditions with the GPU.
+- **Dynamic Keyframe Interval**: Calculate the keyframe interval based on the selected FPS (every 2 seconds) instead of a hardcoded "30 frames".
+
+## Verification Plan
+
+### Manual Verification
+- Upload an image.
+- Select a high resolution (1080p) and high FPS (60fps).
+- Verify the "Frames" counter is increasing normally.
+- Export and verify the image is visible in the video.
+- Test a very low FPS (e.g. 8 fps) and verify it also works.

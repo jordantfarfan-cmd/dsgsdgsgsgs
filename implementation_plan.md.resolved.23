@@ -1,0 +1,31 @@
+# Plan: Bypassing the Security Warning (Direct Upload)
+
+The warning you see ("¿Quieres subir archivos?") is a browser security lock that appears whenever a website tries to access a **Folder** directly. As a developer, I cannot "click" that box for you, but I can change the method to one that **does not show that warning**.
+
+## User Review Required
+
+> [!TIP]
+> **The Solution**: We will switch from "Folder Mode" to "Multiple File Mode". 
+> 1. You click the button.
+> 2. You go inside your folder.
+> 3. You press **Ctrl + A** (to select everything) and click **Open**.
+> 
+> **Result**: The images will load **instantly** and the browser will **NOT** ask for secondary permission. It is the most direct way possible in modern Windows.
+
+## Proposed Changes
+
+### UI Structure (`index.html`)
+- **[MODIFY]**: Remove `webkitdirectory` and `directory` attributes from the bulk input.
+- **[MODIFY]**: Add the `multiple` attribute.
+- **[MODIFY]**: Change the button text to "Cargar Múltiples Imágenes".
+
+### Core Logic (`main.js`)
+- **[MODIFY]**: The logic for sorting and creating slots remains exactly the same, ensuring they still appear alphabetically and starting from Canal 1.
+
+## Verification Plan
+
+### Manual Verification
+1.  Refresh the app.
+2.  Click the updated "Cargar Imágenes" button.
+3.  Select multiple files in the dialog.
+4.  Confirm that as soon as you click "Open", the slots appear **immediately** without the security pop-up you saw before.

@@ -1,0 +1,32 @@
+# Plan: Ultimate High-Quality Recording Fix
+
+I have identified the critical bug that was causing the empty 100-byte files! A line of code that reads the audio from the tab was accidentally deleted, causing the whole system to stop immediately. I will also optimize the file creator to ensure it works perfectly on all computers.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Audio/Image Link**: I will ensure the high-quality audio (up to 320kbps as requested) is perfectly linked to the static image you upload.
+> 
+> **File Stability**: I will change the internal file-saving method to "In-Memory" mode, which is much more reliable for long recordings (up to 4 hours) than the current "Fragmented" mode.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [RecorderSlot.startRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Restore Audio Reader**: Re-insert the missing `await reader.read()` line that is preventing any audio from being captured.
+- **Muxer Optimization**: Change `fastStart: 'fragmented'` to `fastStart: 'in-memory'`. This is more compatible with the `ArrayBufferTarget` we are using to generate the file.
+- **Timestamp Hardening**: Ensure `Math.floor` is used everywhere and that both video and audio use the exact same `performance.now()` anchor.
+- **Diagnostic Console**: Add clear logs like `[Canal X] -> Chunk de Video Guardado` so we can confirm the file is growing while you record.
+
+#### [MODIFY] [RecorderSlot.stopRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Safe Closing Order**: Finalize the muxer *before* closing the encoders to ensure the last few bytes are written successfully.
+
+## Verification Plan
+
+### Manual Verification
+1.  Open the Browser Console (**F12**).
+2.  Start a 10-second recording.
+3.  Confirm that lines like `[Canal 1] Video chunk recibido` and `[Canal 1] Audio chunk recibido` appear in the console.
+4.  Stop and Verify: If the file size is several hundred KB or MB, the fix is successful.
+5.  Play the MP4 to confirm both and image and High-Quality audio are there.

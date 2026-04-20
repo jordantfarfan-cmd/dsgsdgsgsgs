@@ -1,0 +1,32 @@
+# Plan: Restore Full Channel Recording
+
+The "No data captured" error indicates that the browser's video/audio processors are failing to produce valid data for the file. I will simplify the engine to its most stable version and add visible alerts if a low-level error occurs.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Diagnostic Alerts**: If the recording fails internally, you will now see a specific message (e.g. "Error in Video Engine"). This will help us identify if the problem is the FPS choice or the browser settings.
+> 
+> **Standard Quality**: I will revert the internal video settings to "Baseline Profile", which is the most compatible mode for all Windows computers, especially for long recordings.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [RecorderSlot.startRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Visible Errors**: Redirect `VideoEncoder` and `AudioEncoder` errors to `alert()` so we can see why they are failing to produce chunks.
+- **Baseline Profile**: Use `avc1.42001E` (Baseline) which is much more reliable at low bitrates and 1 FPS than the "High Profile" we were using.
+- **Audio Reliability**: Re-implement the audio capture loop using a more direct method, similar to the version that worked for you in the single-tab recorder.
+- **Muxer Finalize Order**: Move `muxer.finalize()` to the very end, after encoders are closed, to follow the standard `mp4-muxer` workflow.
+
+#### [MODIFY] [RecorderSlot.stopRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Remove Aggressive Guard**: I will remove the "No data captured" error that was blocking the finalization. I will allow the file to be generated even if some frames are missing.
+
+## Verification Plan
+
+### Manual Verification
+1.  Refresca (F5).
+2.  Inicia grabación en Canal 1 (10 segundos).
+3.  Detén grabación.
+4.  Si ves un mensaje de error tipo "Encoder Error", anótalo.
+5.  Si no hay error, descarga el archivo y verifica que tenga imagen y sonido.

@@ -1,0 +1,36 @@
+# Plan: User Preferences & Audio Engine Fix
+
+I will set the application's default settings to exactly what you requested (1:1, 720p, 1 FPS, etc.) and fix the final "Audio Buffer" error by ensuring the recorder perfectly matches the sound coming from your tabs.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **New Defaults**: When you open the app, it will now start with:
+> - Aspect Ratio: **1:1 (Instagram)**
+> - Resolution: **720p**
+> - FPS: **1 FPS (Static)**
+> - Video Bitrate: **150 kbps**
+> - Audio Bitrate: **320 kbps**
+> - Mode: **VBR (CRF)**
+> 
+> **Audio Fix**: The error "Input audio buffer is incompatible" happens because the tab's sound slightly differs from the recorder's settings (e.g., 44100Hz vs 48000Hz). I will make the recorder "listen" to the tab first and then configure itself automatically to match perfectly.
+
+## Proposed Changes
+
+### UI Defaults (`index.html`)
+- **[MODIFY]**: Update the `selected` attribute of `<option>` elements to reflect the user's preferred values for aspect ratio, resolution, FPS, and bitrates.
+
+### Core Logic (`main.js`)
+- **[MODIFY] [RecorderSlot.startRecording]**:
+    - Capture the actual `sampleRate` and `channelCount` from the tab's stream *before* configuring the `AudioEncoder`.
+    - Ensure the `AudioData` constructor uses the exact same parameters as the encoder configuration.
+    - Add a final safety check to skip frames that don't match the current configuration to prevent crashes.
+
+## Verification Plan
+
+### Manual Verification
+1.  Refresh the page (**F5**).
+2.  Check that the selectors on the left have the correct values (1:1, 720p, 1FPS, etc.).
+3.  Start a recording on Channel 1.
+4.  Verify that no "Audio Motor Error" appears.
+5.  Download and check the MP4.

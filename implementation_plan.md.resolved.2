@@ -1,0 +1,28 @@
+# Plan to Fix Stereo Audio and Video Image Issues
+
+The goal is to fix the "left-ear only" audio and the "empty/black video" issue reported by the user.
+
+## User Review Required
+
+> [!NOTE]
+> I will implement a more robust audio data copying mechanism that handles both stereo channels.
+> I will also force a canvas redraw in every frame to ensure the image is always captured by the encoder.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [main.js](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Stereo Audio Fix**: Correctly copy all audio planes when recreating `AudioData` for timestamp synchronization. This will ensure both Left and Right channels are captured.
+- **Video Image Fix**: 
+    - Explicitly call `renderCanvas()` inside the recording loop before capturing each frame.
+    - Ensure the H.264 profile is as compatible as possible.
+- **Audio Scaling**: Add a small gain multiplier if needed (optional, but good for quality).
+
+## Verification Plan
+
+### Manual Verification
+- Perform a recording with stereo audio (e.g., a YouTube music video).
+- Verify the "Aud" counter is increasing.
+- Download and check that sound comes from both speakers/headphones.
+- Verify the image is visible throughout the video.

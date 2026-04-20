@@ -1,0 +1,10 @@
+# Task: Fix Recording Finalization Hang
+
+- [x] Create implementation plan for robust finalization
+- [ ] Store audio reader in state to allow explicit cancellation (`main.js`)
+- [ ] Implement `stopRecording` sequence improvements:
+    - [ ] Immediate `reader.cancel()`
+    - [ ] `Promise.race` with 2s timeout for encoder flushes
+    - [ ] `try...finally` for UI state consistency
+- [ ] Verify that recordings transition correctly from "PROCESANDO" to "FINALIZADO"
+- [ ] Update walkthrough

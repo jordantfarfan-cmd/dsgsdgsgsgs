@@ -1,0 +1,28 @@
+# Plan: Fix Unsupported Audio Codec Error
+
+I will implement a robust discovery loop for audio configurations to ensure that every recording slot can find a compatible codec (AAC or Opus) regardless of the system's hardware capabilities.
+
+## User Review Required
+
+> [!NOTE]
+> I will add **Opus** as a fallback codec. While AAC is the gold standard for MP4, Opus is extremely reliable and widely supported in all Chrome-based browsers. If your computer doesn't support AAC encoding, the app will automatically switch to Opus to ensure the recording starts.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [main.js](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Audio Discovery Loop**: Implement a `configsToTry` array for audio, trying:
+    1. AAC (`mp4a.40.2`) with the user's selected bitrate and system sample rate.
+    2. AAC with standard 44.1kHz / 48kHz and 128kbps.
+    3. Opus (`opus`) at 48kHz as the final robust fallback.
+- **Dynamic Muxer Config**: Update the `Muxer` initialization to use the `codec` detected in the discovery loop (either 'aac' or 'opus').
+- **Error Handling**: Provide a more helpful error message if even the fallbacks fail.
+
+## Verification Plan
+
+### Manual Verification
+- Start a recording on any canal.
+- Verify that the error message no longer appears.
+- If it switches to a fallback, verify that the "Aud" (audio packets) counter still increases normally.
+- Export and play the video to ensure audio is present and clear.

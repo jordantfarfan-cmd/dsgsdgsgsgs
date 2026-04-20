@@ -1,0 +1,37 @@
+# Plan: Bulk Folder Upload (Automatic Slot Creation)
+
+I will implement a feature that allows you to select an entire folder of images. The app will then automatically create a new recording slot for each image found, sorted alphabetically by filename.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Performance Tip**: If you select a folder with many images (e.g., 50+), the browser might take a moment to process them all. I will add a loading indicator to keep you informed.
+> 
+> **Append Mode**: New slots created from the folder will be added *after* any existing slots you already have.
+
+## Proposed Changes
+
+### UI Components (`index.html`)
+- **[MODIFY]**: Add a new button "Cargar Carpeta (Múltiples Radios)" in the Global Configuration sidebar.
+- **[MODIFY]**: Add a hidden `<input type="file" webkitdirectory>` to handle the folder selection.
+
+### Styles (`style.css`)
+- **[MODIFY]**: Style the folder upload button to match the sidebar's premium dark theme.
+- **[MODIFY]**: Add a subtle "loading" state if many slots are being created simultaneously.
+
+### Core Logic (`main.js`)
+- **[NEW] `handleFolderUpload(event)`**:
+    - Filter files to keep only images (`.jpg`, `.png`, `.webp`, etc.).
+    - Sort the list alphabetically by filename.
+    - Loop through the list and for each image:
+        1. Create a new `RecorderSlot`.
+        2. Programmatically load the image into that slot.
+- **[MODIFY] `RecorderSlot.handleImageUpload`**: Refactor slightly to accept a `File` object directly, allowing the bulk uploader to "inject" images without manual clicking.
+
+## Verification Plan
+
+### Manual Verification
+1.  Create a folder on your PC with 3 images named `A.jpg`, `B.png`, and `C.webp`.
+2.  In the app, click the new "Cargar Carpeta" button.
+3.  Select that folder and grant browser permission to read it.
+4.  Verify that 3 new slots appear instantly, each pre-loaded with its respective image and correctly sorted (A, then B, then C).

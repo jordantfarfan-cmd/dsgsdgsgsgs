@@ -1,0 +1,42 @@
+# Plan: Multi-Radio Hub (Professional Multi-Slot Recorder)
+
+I will transform the application into a powerful recording hub with a sidebar for global settings and a dynamic grid of recording slots. This will allow recording multiple sources simultaneously with independent covers and timers.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Performance**: Recording multiple tabs simultaneously is CPU-intensive. The **1 FPS / VBR** optimizations we implemented will be crucial here to allow your computer to handle 5+ channels at once.
+>
+> **Permissions**: Each "Iniciar" button will trigger a separate browser popup asking to pick a window/tab. This is a browser security requirement.
+
+## Proposed Changes
+
+### UI & Layout (`index.html` & `style.css`)
+- **New Layout**: Sidebar for settings (left) and a flexible grid for slots (right).
+- **Slot Component**: A modern, glass-morphism card containing:
+    - Slot title (e.g., "Canal 1").
+    - Individual image upload & preview.
+    - Independent Timer, Frame/Audio counters.
+    - Local Start/Stop/Download buttons.
+- **"Add Slot" Button**: A stylized card to add new recording channels dynamically.
+
+### Professional UI Refactoring
+- Implement the "GRABADOR DE RADIOS" header and theme as seen in your provided image.
+- Sidebar will house: Relación de Aspecto, FPS, Bitrate de Video/Audio, Mode.
+
+### Core Logic (`main.js`)
+- **Recorder Factory**: Convert the current logic into a reusable class or object-factory that manages the lifecycle of a single slot.
+- **State Management**: Use an array `state.slots` to track all active recorders.
+- **Global Config Access**: Slots will read the current values from the sidebar inputs exactly at the moment `Iniciar` is clicked.
+
+## Verification Plan
+
+### Manual Verification
+1.  **Add Slot**: Click "Nueva Ranura" and verify a new card appears.
+2.  **Independent Upload**: Upload image A to Canal 1 and image B to Canal 2. Verify they don't overwrite each other.
+3.  **Parallel Recording**:
+    - Start recording on Canal 1 (Tab A).
+    - Start recording on Canal 2 (Tab B).
+    - Verify both timers and counters increase independently.
+4.  **Global Config Test**: Change global FPS to 60; start a new slot and verify its "Frames" increase 60 times/sec while others remain at their original start settings.
+5.  **Multi-Export**: Stop and download both; verify files are distinct.

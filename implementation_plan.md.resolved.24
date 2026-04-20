@@ -1,0 +1,29 @@
+# Plan: Sidebar Logo Relocation
+
+I will move the "GRABADOR DE RADIOS" logo and its subtitle into the left sidebar. This will give the recording slots more room in the center of the screen and create a more professional "Dashboard" look.
+
+## User Review Required
+
+> [!NOTE]
+> **Layout Shift**: By moving the logo to the left, the grid of radios will move up towards the top of the screen. This allows you to see more channels at once without scrolling.
+> 
+> **Sidebar Styling**: I will adjust the size of the logo so it fits perfectly in the sidebar without feeling cramped.
+
+## Proposed Changes
+
+### UI Structure (`index.html`)
+- **[MODIFY]**: Move the `<header class="main-header">` content into the top of the `<aside class="sidebar">`.
+- **[DELETE]**: Remove the header from the central content area.
+
+### Styles (`style.css`)
+- **[MODIFY]**: Resize the logo title and subtitle for the sidebar (smaller fonts).
+- **[MODIFY]**: Update the sidebar padding and spacing to accommodate the logo.
+- **[MODIFY]**: Adjust the `.content-area` margin/padding so the slots start at the top.
+
+## Verification Plan
+
+### Manual Verification
+1.  Refresh the app.
+2.  Verify the "GRABADOR DE RADIOS" title is now situated at the very top of the left sidebar.
+3.  Confirm that the recording grid has shifted up and looks clean.
+4.  Check that the sidebar is still easy to scroll and use.

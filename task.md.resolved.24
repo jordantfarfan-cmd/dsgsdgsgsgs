@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for video discovery engine
+- [ ] Implement video codec discovery loop (High, Main, Baseline profiles) (`main.js`)
+- [ ] Ensure dynamic resolution support for each profile (`main.js`)
+- [ ] Add final "avc1" generic fallback for maximum compatibility (`main.js`)
+- [ ] Verify recordings start successfully across various resolutions
+- [ ] Update walkthrough

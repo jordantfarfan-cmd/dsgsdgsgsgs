@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for logo relocation
+- [ ] Move header content into sidebar (`index.html`)
+- [ ] Adjust logo and sidebar styles (`style.css`)
+- [ ] Shift slot grid layout to the top of the content area (`style.css`)
+- [ ] Verify layout cleanliness and responsiveness
+- [ ] Create final walkthrough

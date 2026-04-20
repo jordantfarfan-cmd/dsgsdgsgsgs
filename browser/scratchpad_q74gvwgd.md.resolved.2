@@ -1,0 +1,16 @@
+# Task: Debug Video Recording Application
+
+## Progress
+- [x] Navigate to http://localhost:5173/
+- [x] Check console for initialization errors
+- [x] Inspect UI and find upload/record buttons
+- [ ] Try to upload an image (if possible)
+- [ ] Trigger recording and check console for errors
+- [ ] Analyze why the video is only 100 bytes
+
+## Findings
+- No initialization errors in the console.
+- UI looks correct: drop zone on left, settings on right.
+- Clicking "Iniciar Grabación" without an image might not do anything or it might trigger `getDisplayMedia`.
+- The user reports generating 100-byte files, which usually means the muxer is only writing the file header but no actual chunks (frames/packets).
+- I will try to click the image upload area to see if a file dialog would open.

@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for encoding stabilization
+- [ ] Implement H.264 Baseline Profile and forced keyframes (`main.js`)
+- [ ] Refactor audio loop for better sync and silence 'kickstart' (`main.js`)
+- [ ] Add robust diagnostic logging/alerts for '0 packets' cases (`main.js`)
+- [ ] Verify 1 FPS recordings are stable and downloadable
+- [ ] Create final walkthrough

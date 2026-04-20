@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for stability update
+- [ ] Change `latencyMode` to `'realtime'` for immediate chunk output (`main.js`)
+- [ ] Remove `fastStart: 'in-memory'` to simplify muxer initialization (`main.js`)
+- [ ] Add track chunk counters and safety checks in `stopRecording` (`main.js`)
+- [ ] Verify that 1 FPS recording works without "colorSpace" crash
+- [ ] Update walkthrough

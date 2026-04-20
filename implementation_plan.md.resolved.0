@@ -1,0 +1,62 @@
+# Plan: High-Quality Tab Audio & Image to MP4 Recorder
+
+Create a modern, premium web application that allows users to record audio from a browser tab and combine it with an uploaded image to generate an MP4 video in real-time.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Browser Compatibility**: This application uses the **WebCodecs API**, which is currently only supported in Chromium-based browsers (Google Chrome, Microsoft Edge, Opera). It will not work in Firefox or Safari.
+
+> [!WARNING]
+> **Tab Audio Sharing**: To record tab audio, the user **must** check the "Share tab audio" checkbox in the browser's sharing prompt. This is a security requirement of the browser that cannot be bypassed by the application.
+
+> [!NOTE]
+> **Audio Codec**: The application will use **AAC (Advanced Audio Coding)** within the MP4 container, which is the industry standard for high-quality audio in video files.
+
+## Proposed Changes
+
+### 1. Project Infrastructure
+
+#### [NEW] [index.html](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/index.html)
+- Main application structure with a modern layout.
+- Upload area for the image.
+- Configuration panel for quality settings.
+- Recording status and controls.
+
+#### [NEW] [style.css](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/style.css)
+- Premium dark mode aesthetic.
+- Glassmorphism effects for the UI panels.
+- Smooth transitions and hover states.
+- Responsive design.
+
+#### [NEW] [main.js](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- Core application logic.
+- Handling image uploads and canvas rendering.
+- Implementing `getDisplayMedia` capture.
+- Orchestrating WebCodecs encoders (`VideoEncoder`, `AudioEncoder`).
+- Integrating `mp4-muxer` for real-time MP4 generation.
+
+### 2. Implementation Modules
+
+#### Quality Settings Implementation
+- **Resolutions**: 144p (256x144) to 1080p (1920x1080).
+- **Bitrate control**: Selectors for video bitrate (e.g., 500kbps to 10Mbps) and audio bitrate (128kbps to 320kbps).
+- **Encoding Modes**: Options for CBR (Constant Bit Rate) and VBR (Variable Bit Rate).
+
+#### Real-time Recording Loop
+- Use `requestAnimationFrame` to draw the image to the canvas at the desired framerate (e.g., 30 FPS).
+- Extract `VideoFrame` from the canvas for the `VideoEncoder`.
+- Use `MediaStreamTrackProcessor` to pipe audio chunks from the tab capture to the `AudioEncoder`.
+
+## Open Questions
+
+1. **Target Bitrates**: Are there specific bitrate values you'd like to see in the selector, or should I provide a set of standard presets?
+2. **Video Dimensions**: Should I allow custom dimensions, or only standard aspect ratios (16:9)?
+
+## Verification Plan
+
+### Automated/Manual Testing
+- **Tab Audio Test**: Verify that audio from YouTube or Spotify tabs is captured with high fidelity.
+- **Resolution Test**: Download videos at different resolutions (144p, 720p, 1080p) and verify their properties in a media player.
+- **Bitrate Test**: Compare file sizes between 500kbps and 5000kbps settings.
+- **Download Verification**: Ensure the resulting file is a valid MP4 that plays on standard OS media players.

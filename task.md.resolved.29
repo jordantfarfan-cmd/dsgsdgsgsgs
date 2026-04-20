@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for minimalist upload UI
+- [ ] Remove central placeholder and add '+' button (`index.html`)
+- [ ] Style the new '+' button and clean up old placeholder CSS (`style.css`)
+- [ ] Update JS logic to trigger file input from the new button (`main.js`)
+- [ ] Verify image upload flow and clean UI
+- [ ] Create final walkthrough

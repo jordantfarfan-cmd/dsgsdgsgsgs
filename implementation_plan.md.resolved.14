@@ -1,0 +1,32 @@
+# Plan: Stability & Compatibility Engine Update
+
+The "colorSpace" error is a technical crash that happens when the recording doesn't capture any video frames before ending, or when the video data is stuck in the processor. I will solve this by forcing "Real-time" mode and making the file generator much more resilient.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Real-time Capture**: I will switch settings to "Real-time" (Realtime Latency). This ensures that each frame you record is saved immediately to the file, instead of waiting in a buffer. This is crucial for low-FPS recording (like 1 FPS).
+> 
+> **Crash Prevention**: I will add a safety check. If for some reason the video capture fails, the app will show a clear warning instead of crashing with a "colorSpace" error.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [RecorderSlot.startRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Real-time Latency**: Change `latencyMode: 'quality'` to `latencyMode: 'realtime'`. This forces the encoder to output data as soon as a frame is received, which is vital for long-duration, low-frequency capturing.
+- **Muxer Simplification**: Remove `fastStart: 'in-memory'`. While it sounds good for performance, it is causing crashes if the stream metadata is not perfectly populated at the very second of finalization.
+- **Improved Video Config**: Use `avc1.42E01E` (Level 3.0) or detect a supported baseline for maximum compatibility.
+
+#### [MODIFY] [RecorderSlot.stopRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Safety Check**: Verify that at least one chunk was added to the muxer before calling `finalize()`. This prevents the "colorSpace of null" error.
+- **Wait for Buffer**: Increase the final wait time to ensure the last audio packets are captured.
+
+## Verification Plan
+
+### Manual Verification
+1.  Start a recording on Channel 1.
+2.  Wait 10 seconds.
+3.  Stop the recording.
+4.  Verify the file is generated without the "colorSpace" crash.
+5.  Check the file size to ensure it is > 1KB.

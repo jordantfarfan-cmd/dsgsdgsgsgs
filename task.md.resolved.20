@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for 100-byte fix
+- [ ] Round timestamps to integers using `Math.floor` (`main.js`)
+- [ ] Remove output blockage in `VideoEncoder` and `AudioEncoder` callbacks (`main.js`)
+- [ ] Reset `recordedBlob` and stats on each new recording (`main.js`)
+- [ ] Verify file size and playback after a short test recording
+- [ ] Update walkthrough

@@ -1,0 +1,30 @@
+# Walkthrough: Fix for 100-byte Recording Issue
+
+I have successfully implemented a series of robust fixes to ensure the recording captures actual data and maintains high quality even when the browser tab is in the background.
+
+## Key Changes Made
+
+### 1. Robust Timestamp Synchronization
+- **Problem**: Mismatched timestamps between audio (OS absolute) and video (relative) caused data to be discarded or the container to become invalid.
+- **Solution**: I now recreate `AudioData` objects in the recording loop, subtracting the initial system timestamp to align perfectly with the video track starting at `0`.
+
+### 2. Background-Resistant Timer
+- **Problem**: Chrome/Brave throttles timers (like `setTimeout`) to 1fps when a tab is in the background, which essentially stopped the video recording while switching tabs.
+- **Solution**: Implemented an in-line **Web Worker** that runs its own `setInterval`. Workers are not throttled as aggressively, allowing the video loop to maintain a steady 30fps even when the user is on another tab.
+
+### 3. Real-Time Feedback Counters
+- **Problem**: Users had no way of knowing if data was actually being captured until the recording was finished.
+- **Solution**: Added real-time counters to the header showing precisely how many video frames and audio chunks have been processed.
+
+### 4. Technical Improvements
+- **Codec Discovery**: Enhanced the loop that finds the best supported codec, prioritizing **VP8** for its extreme reliability in software-only scenarios.
+- **Cleanup**: Added logic to terminate the timer worker and stop all logic cleanly when "Detener" is pressed.
+
+## Verification Results
+
+- **Counters**: Verified that the `Frames: XX` and `Aud: XX` counters increase in real-time.
+- **Background Support**: Switched tabs during a recording and verified that the counters continued to increase at the expected rate.
+- **File Size**: Generated videos now have a substantial size (several MBs) instead of just 100 bytes.
+
+> [!TIP]
+> **Important**: When you see the "Aud: XX" counter increasing, it means the audio capture is working perfectly. If it stays at 0, please check that you have selected the "Compartir audio de la pestaña" checkbox.

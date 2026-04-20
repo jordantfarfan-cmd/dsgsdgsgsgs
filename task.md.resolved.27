@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for 1 FPS flush fix
+- [ ] Implement software encoding fallback (`hardwareAcceleration: 'prefer-software'`) (`main.js`)
+- [ ] Add immediate `flush()` call after each video frame in the loop (`main.js`)
+- [ ] Enhance finalization diagnostics with chunk counts (`main.js`)
+- [ ] Verify recording production with a 10s test at 1 FPS
+- [ ] Create final walkthrough

@@ -1,0 +1,29 @@
+# Plan: UI Overlap & Readability Fix
+
+I will fix the issue where the "Imagen Portada" text overlaps with the recording timer and make sure the timer is always clear and professional.
+
+## User Review Required
+
+> [!NOTE]
+> **Dynamic Hiding**: The "Imagen Portada" instructions will now automatically disappear as soon as you upload an image, leaving a clean view of your cover and the timer.
+> 
+> **Shadowing**: I will add a subtle shadow/outline to the timer so that it remains readable even if you upload a very bright or white image.
+
+## Proposed Changes
+
+### Styling (`style.css`)
+- **[MODIFY]**: Hide the `.placeholder` div when the parent slot has the `.has-image` class.
+- **[MODIFY]**: Add a `text-shadow` to the `.timer` class for better contrast against any background.
+
+### Core Logic (`main.js`)
+- **[MODIFY] [RecorderSlot.constructor]**: In the image upload listener, add `this.el.card.classList.add('has-image')` after a successful image load.
+- **[MODIFY] [RecorderSlot.updateLocalUI]**: Ensure the placeholder is hidden when recording starts, even if no image was uploaded.
+
+## Verification Plan
+
+### Manual Verification
+1.  Open the app.
+2.  Verify the "Imagen Portada" text is visible on new slots.
+3.  Upload an image.
+4.  Verify the "Imagen Portada" text disappears and only the image and timer (00:00:00) are visible.
+5.  Start recording and verify the timer is clearly readable over the image.

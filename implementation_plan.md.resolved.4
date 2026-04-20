@@ -1,0 +1,37 @@
+# Plan: Aspect Ratio and Custom Resolution Support
+
+I will add a formal Aspect Ratio selector with predefined presets (1:1, 16:9, 9:16, etc.) and a custom resolution option to give the user full control over the output video shape.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The "Resolution" selector will now act as a "Vertical Height" reference. The final width will be automatically calculated based on the selected Aspect Ratio.
+> Selecting "Custom" will reveal width/height inputs for manual control.
+
+## Proposed Changes
+
+### UI Enhancement (`index.html`)
+- Add a new "Relación de Aspecto" selector in the Configuration panel.
+- Add a "Custom Resolution" section that stays hidden until "Personalizado" is selected in either Aspect Ratio or Resolution.
+
+### Styling (`style.css`)
+- Style the new input groups and the custom resolution fields for a premium "glass-morphism" look.
+
+### Core Logic (`main.js`)
+- **Aspect Ratio Constants**: Map the predefined ratios to mathematical values.
+- **Dynamic Dimension Calculation**: 
+    - When an aspect ratio is selected, calculate the `width` based on the current `resolution` height.
+    - When "Custom" is selected, use the manual input values.
+- **Sync & Render**: Update `syncCanvasSize` and `renderCanvas` to respect these dynamic dimensions.
+- **VideoEncoder Config**: Ensure the encoder is configured with the final calculated dimensions.
+
+## Verification Plan
+
+### Automated Tests
+- N/A (Manual UI verification preferred)
+
+### Manual Verification
+- Select "9:16" and verify the canvas becomes vertical (like a TikTok/Reel).
+- Select "1:1" and verify it becomes square (Instagram Post).
+- Select "Personalizado" and enter 1000x500; verify the canvas updates accordingly.
+- Record a short clip in a non-standard ratio and verify the output MP4 maintains that ratio.

@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [ ] Implement shared `baseTime` for audio/video synchronization (`main.js`)
+- [ ] Refine audio data conversion (handling interleaved/planar sources) (`main.js`)
+- [ ] Add diagnostic logging for Muxer chunk reception (`main.js`)
+- [ ] Ensure `AudioEncoder` decoder configuration is correctly handled (`main.js`)
+- [ ] Verify audio presence via browser console during recording
+- [ ] Update walkthrough

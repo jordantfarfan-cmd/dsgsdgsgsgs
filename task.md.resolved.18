@@ -1,0 +1,8 @@
+# Task: Missing Audio Fix (Metadata & Codec Support)
+
+- [ ] Refine audio discovery loop with fallback bitrates (`main.js`)
+- [ ] Explicitly handle `f32-planar` format in `AudioData` creation (`main.js`)
+- [ ] Ensure `AudioEncoder` output metadata is correctly passed to the Muxer (`main.js`)
+- [ ] Add explicit logging for audio chunk reception to verify data flow
+- [ ] Verify audio plays correctly in Chrome and VLC
+- [ ] Update walkthrough

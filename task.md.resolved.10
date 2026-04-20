@@ -1,0 +1,9 @@
+# Task: Aspect Ratio and Custom Resolution Support
+
+- [x] Add Aspect Ratio selector and Custom inputs to `index.html`
+- [x] Style new UI elements in `style.css`
+- [x] Define ratio constants and handle visibility in `main.js`
+- [x] Update `syncCanvasSize` to calculate dynamic dimensions
+- [x] Ensure `VideoEncoder` and `Muxer` use calculated dimensions
+- [x] Verify predefined ratios (1:1, 9:16) work correctly
+- [x] Verify custom resolution mode

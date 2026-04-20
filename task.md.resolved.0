@@ -1,0 +1,15 @@
+# Tasks: Tab Audio & Image to MP4 Recorder
+
+- [ ] UI Development
+    - [ ] Create `index.html` with basic structure and configuration panels [/]
+    - [ ] Create `style.css` with premium dark glassmorphism design [/]
+- [ ] Core Logic Development
+    - [ ] Implement image upload and canvas preview logic
+    - [ ] Implement tab audio capture using `getDisplayMedia`
+    - [ ] Set up WebCodecs `VideoEncoder` and `AudioEncoder`
+    - [ ] Integrate `mp4-muxer` for real-time MP4 generation
+    - [ ] Implement recording loop and state management
+- [ ] Final Polish & Verification
+    - [ ] Add downloading functionality
+    - [ ] Verify recording quality and file validity
+    - [ ] Polish UI animations and transitions

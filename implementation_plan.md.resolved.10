@@ -1,0 +1,32 @@
+# Plan: Fix Missing Audio in MP4
+
+I will thoroughly fix the missing audio issue by ensuring the audio encoder receives the correct format it expects and that the muxer correctly handles the generated stream metadata.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Codec Compatibility**: I will prioritize **AAC (at 128kbps-256kbps)** even if 320kbps was selected, as many browser-based encoders are more stable at these standard bitrates.
+> 
+> **Player Support**: If your computer only supports **Opus**, I will make sure the MP4 file is generated correctly, but keep in mind that some older video players (like Windows Media Player) might not play audio from these files. I recommend using **VLC** or **Chrome** to play the resulting videos.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [RecorderSlot.startRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Metadata Handling**: Explicitly pass `meta` to the muxer in the `AudioEncoder` output callback, ensuring the decoder configuration is saved in the MP4 header.
+- **Improved Audio Discovery**:
+    - Try AAC at the requested bitrate.
+    - Try AAC at 128kbps (Very robust).
+    - Try Opus as a last resort.
+- **Robust Audio Capture**: Ensure the `AudioData` format is explicitly handled to match the encoder's requirements (forcing `f32-planar` which is the WebCodecs standard for aac).
+- **Synchronized Flush**: Ensure the audio encoder is fully flushed and wait for any pending chunks before finalizing the muxer.
+
+## Verification Plan
+
+### Manual Verification
+- Start a recording.
+- Verify the "Aud" counter (bottom of the card) is increasing.
+- Stop the recording and verify the "FINALIZADO" state is reached.
+- Download the MP4 and verify audio plays in both the browser and a media player like VLC.
+- Check the console logs for "Audio chunks received" to confirm logic flow.

@@ -1,0 +1,31 @@
+# Plan: Audio Flow Recovery & UI Bitrate Display
+
+I will fix the crash that happens when you stop the recording and ensure the audio is actually being captured. I will also change the "Aud: 0" display to show the quality bitrate (320 kbps) as you requested.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Audio Counter vs Bitrate**: The "Aud: 0" you see is a counter of packets. I will change it to say **"Audio: 320 kbps"** while it's recording so you can see it's working at high quality.
+> 
+> **Crash Fix**: The error "Cannot read properties of null (reading 'byteLength')" will be eliminated. It was caused by the program trying to calculate the final file size when the recording was completely empty.
+
+## Proposed Changes
+
+### UI Updates (`main.js` / `index.html`)
+- **[MODIFY]**: Change the status display from `Aud: 0` to a more professional **"Audio: 320 kbps"**. It will only appear when sound is detected.
+
+### Core Logic (`main.js`)
+- **[MODIFY] [RecorderSlot.stopRecording]**: Add a safety check for the final `buffer`. If no data was captured, it will show a friendly message instead of crashing.
+- **[MODIFY] [Audio Loop]**: 
+    - Revert to a more stable "Direct Encode" method.
+    - Ensure the `AudioEncoder` is configured with a fixed rate (48000Hz) which is the most compatible for AAC, and force the tab's audio to conform to it if possible.
+
+## Verification Plan
+
+### Manual Verification
+1.  Refresh (**F5**).
+2.  Start recording.
+3.  Observe that it now says **"Audio: 320 kbps"** instead of "Aud: 0" (the "0" was a counter, not the bitrate).
+4.  Stop recording.
+5.  Verify that it doesn't crash with "byteLength" and that the "FINALIZADO" state appears correctly.
+6.  Download and check the audio is crystal clear.

@@ -1,0 +1,27 @@
+# Plan: Video Codec Discovery Engine
+
+The "Unsupported video codec" error occurs because the previous setting was too restrictive for high-resolution recordings (like 1080p). I will implement an automatic discovery loop that tests your browser for the best available video engine before starting.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Automatic Optimization**: The app will now "negotiate" with your browser to find the highest quality video format that your computer supports. It will try **High Profile** first and fall back to **Baseline** only if necessary, ensuring 1080p support is restored.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [RecorderSlot.startRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Video Discovery Loop**: Replace the hardcoded codec with an array of profiles:
+    1. `avc1.42e034` (High Profile 5.2 - Supporting up to 4K)
+    2. `avc1.4d002a` (Main Profile 4.2)
+    3. `avc1.42001f` (Baseline Profile 3.1)
+- **Dynamic Leveling**: The app will iterate through these options using `VideoEncoder.isConfigSupported()` until one is accepted.
+- **Robustness**: If no H.264 profile works, it will try a generic `avc1` string which some browsers accept as a wildcard.
+
+## Verification Plan
+
+### Manual Verification
+1.  Click **INICIAR** on any channel.
+2.  Verify the recording starts without the "Codec video no soportado" alert.
+3.  Record for 10 seconds and verify the file is generated and playable.

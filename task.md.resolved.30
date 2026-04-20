@@ -1,0 +1,8 @@
+# Task: Final Audio Rescue (Shared Clock & Diagnostics)
+
+- [x] Create implementation plan for bulk folder upload
+- [ ] Add bulk folder upload UI and hidden input (`index.html`)
+- [ ] Style the new bulk upload button in the sidebar (`style.css`)
+- [ ] Implement alphabetical filtering and automated slot creation (`main.js`)
+- [ ] Verify bulk upload flow with a test folder of images
+- [ ] Create final walkthrough

@@ -1,0 +1,9 @@
+# Tab Audio Recorder Screenshot Task
+
+## Progress Checklist
+- [ ] Verify page at http://localhost:5173/ is loaded <!-- id: 0 -->
+- [ ] Capture screenshot as 'screenshot.png' <!-- id: 1 -->
+
+## Notes
+- Browser is already at http://localhost:5173/ according to metadata.
+- Page title: Tab Audio & Image Recorder Pro

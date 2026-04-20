@@ -1,0 +1,33 @@
+# Plan: Final Audio Rescue (Diagnostic & Fix)
+
+The audio is being captured (the counters move), but it's not being written or perceived by players. I will implement diagnostic logging and fix the most likely synchronization and encoding gaps.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Diagnostic Mode**: I will add internal logging that you can see by pressing **F12** (Console) in your browser. This will tell us if the file actually contains audio data before you even download it.
+> 
+> **Synchronization Fix**: I will synchronize the audio and video timelines more strictly. If the audio starts before or after the video, I will ensure they share the same global "Start Time" reference.
+
+## Proposed Changes
+
+### Core Logic (`main.js`)
+
+#### [MODIFY] [RecorderSlot.startRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- **Global Clock Synchronization**: Use a single `performance.now()` reference for both video and audio. This ensures the muxer sees a cohesive timeline.
+- **Improved Audio Copy**: Handle both interleaved (`f32`) and planar (`f32-planar`) source formats from the browser to prevent silence.
+- **Metadata Logging**: log every time a chunk is successfully added to the muxer.
+- **Audio Profile Safety**: Explicitly set the AAC profile to **Low Complexity (LC)** which is the most compatible.
+
+#### [MODIFY] [RecorderSlot.stopRecording](file:///C:/Users/Jordan%20Torres/.gemini/antigravity/scratch/tab-audio-recorder/main.js)
+- Ensure the `finalize()` call happens ONLY after we confirm all audio chunks have been flushed.
+
+## Verification Plan
+
+### Manual Verification
+1.  Open the Browser Console (**F12**).
+2.  Start recording.
+3.  Look for: `[Canal 1] Audio chunk added to muxer: size=XYZ`.
+    - If this appears, the audio is in the file.
+    - If it doesn't, the encoder is failing to output data.
+4.  Export and test in **VLC** (the most compatible player).
